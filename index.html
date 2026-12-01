@@ -12,10 +12,10 @@
 <main class="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
 <div id="notices" class="hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div>
 <section id="learning" class="space-y-6">
-<div class="flex flex-wrap gap-4 items-end justify-between"><div><div class="text-blue-600 font-semibold text-sm">A2–B1 · Embedded & Computer Engineering</div><h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Bài đọc tiếng Anh theo ngày</h1></div><div class="day-picker flex gap-2 items-center min-w-0"><label for="day-select" class="font-semibold text-sm">Chọn ngày</label><select id="day-select" class="input min-w-40"></select></div></div>
+<div class="flex flex-wrap gap-4 items-end justify-between"><div><div class="text-blue-600 font-semibold text-sm"><span id="lesson-level">A2–B1</span> · Embedded & Computer Engineering</div><h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Bài đọc tiếng Anh theo ngày</h1></div><div class="day-picker flex gap-2 items-center min-w-0"><label for="day-select" class="font-semibold text-sm">Chọn ngày</label><select id="day-select" class="input min-w-40"></select></div></div>
 <div class="card p-5 bg-blue-50 border-blue-200"><div class="text-blue-700 text-xs font-bold uppercase mb-2">Question</div><p id="lead-en" lang="en" class="font-bold text-lg"></p><p id="lead-vi" class="text-slate-600 italic text-sm mt-2"></p></div>
 <article class="card"><div class="bg-slate-100 p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3"><h2 class="font-bold text-lg" id="reading-title"></h2><div class="flex flex-wrap gap-2"><button class="btn btn-light" id="listen">▶ Nghe đọc (TTS)</button><button class="btn btn-plain" id="toggle-trans" aria-controls="translation" aria-expanded="true">Ẩn bản dịch</button></div></div><div class="p-5 space-y-5"><blockquote id="passage" lang="en" class="border-l-4 border-blue-500 pl-4 leading-8 text-base sm:text-lg whitespace-pre-line"></blockquote><div id="translation" class="bg-slate-50 border rounded-xl p-4"><div class="text-xs font-bold text-slate-500 uppercase mb-2">Dịch tiếng Việt</div><p id="translation-text" class="leading-7 whitespace-pre-line"></p></div></div></article>
-<section class="card"><div class="p-4 bg-slate-100 flex justify-between items-center gap-2"><h2 class="font-bold">Ví dụ C</h2><button id="copy-code" class="btn btn-plain">Sao chép</button></div><pre class="bg-slate-900 text-slate-100 p-5 overflow-x-auto leading-7"><code id="code-view"></code></pre><div id="example-result" class="px-5 py-4 flex flex-wrap items-center gap-3 border-t"><span class="font-bold text-sm">Kết quả ví dụ:</span><code id="example-output" class="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"></code></div></section>
+<section class="card"><div class="p-4 bg-slate-100 flex justify-between items-center gap-2"><h2 class="font-bold">Ví dụ C</h2><button id="copy-code" class="btn btn-plain">Sao chép</button></div><pre class="bg-slate-900 text-slate-100 p-5 overflow-x-auto leading-7"><code id="code-view"></code></pre><p id="example-note" class="hidden px-5 pt-3 text-sm text-slate-600"></p><div id="example-result" class="px-5 py-4 flex flex-wrap items-center gap-3 border-t"><span class="font-bold text-sm">Kết quả ví dụ:</span><code id="example-output" class="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"></code></div></section>
 <section id="simulation-section" class="card" aria-labelledby="simulation-title">
   <div class="p-4 bg-slate-100 flex flex-wrap justify-between gap-3 items-center">
     <div><h2 id="simulation-title" class="font-bold">Nguyên lý hoạt động</h2><p id="sim-order" class="text-xs text-slate-600 mt-1"></p></div>
@@ -39,6 +39,41 @@
     <p class="text-xs text-slate-500">Mô phỏng vòng lặp tăng với điều kiện &lt;=; thân vòng lặp in giá trị biến. Tối đa 100 lần lặp.</p>
   </div>
 </section>
+<section id="input-sim-section" class="card hidden" aria-labelledby="input-sim-title">
+  <div class="p-4 bg-slate-100 flex flex-wrap items-center justify-between gap-3">
+    <div><h2 id="input-sim-title" class="font-bold">Thử nhập số với do-while</h2><p class="text-xs text-slate-600 mt-1">Nhập trước → kiểm tra → nhập lại hoặc kết thúc.</p></div>
+    <button id="input-sim-reset" class="btn btn-plain" type="button">Đặt lại</button>
+  </div>
+  <div class="p-5 space-y-4">
+    <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 list-none" aria-label="Các bước của mô phỏng">
+      <li id="input-sim-stage-input" class="border-2 rounded-xl p-3 min-w-0">
+        <div class="text-xs font-bold text-slate-600">1. Nhập n</div><p id="input-sim-input-note" class="text-sm mt-1">Chạy trước lần kiểm tra đầu</p>
+      </li>
+      <li id="input-sim-stage-condition" class="border-2 rounded-xl p-3 min-w-0">
+        <div class="text-xs font-bold text-slate-600">2. Kiểm tra n &lt;= 0</div><p id="input-sim-condition" class="text-sm mt-1">Chưa kiểm tra</p>
+      </li>
+      <li id="input-sim-stage-result" class="border-2 rounded-xl p-3 min-w-0">
+        <div class="text-xs font-bold text-slate-600">3. In kết quả</div><p id="input-sim-result" class="text-sm font-mono mt-1 break-words">Chờ số dương</p>
+      </li>
+    </ol>
+    <form id="input-sim-form" class="space-y-2" novalidate>
+      <label for="input-sim-number" class="label">Nhập một số nguyên n</label>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="input-sim-number" class="input min-w-0 disabled:bg-slate-100 disabled:text-slate-500" type="text" inputmode="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Ví dụ: -2" aria-describedby="input-sim-help input-sim-error">
+        <button id="input-sim-submit" class="btn btn-primary shrink-0" type="submit">Nhập số</button>
+      </div>
+      <p id="input-sim-help" class="text-xs text-slate-500">Chỉ nhập số nguyên. Nhập số âm hoặc 0 để xem vòng lặp yêu cầu nhập lại.</p>
+      <p id="input-sim-error" class="hidden text-sm text-rose-700" role="alert"></p>
+    </form>
+    <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm"><span id="input-sim-value" class="font-mono font-semibold">n = —</span><span>Số lần nhập: <strong id="input-sim-attempts">0</strong></span></div>
+    <p id="input-sim-status" class="text-sm text-blue-800" role="status" aria-live="polite" aria-atomic="true">Nhập một số để bắt đầu; thử lần lượt -2, 0, 5.</p>
+    <div class="rounded-xl bg-slate-900 p-4">
+      <div class="text-xs text-slate-400 font-bold mb-2">CONSOLE</div>
+      <pre id="input-sim-console" class="text-sm text-emerald-400 whitespace-pre-wrap break-words max-h-48 overflow-y-auto" tabindex="0" aria-label="Lịch sử nhập và kết quả"></pre>
+    </div>
+    <p id="input-sim-history-note" class="hidden text-xs text-slate-500"></p>
+  </div>
+</section>
 <section id="quiz-section" class="space-y-4"><div><h2 class="text-2xl font-extrabold">Kiểm tra lại phần đã học</h2><div id="quiz-count" class="text-sm text-blue-600 font-semibold"></div></div><form id="quiz-form" class="space-y-4"></form><div id="score" class="hidden card p-5 font-bold" aria-live="polite"></div><div class="flex gap-2"><button id="submit-quiz" class="btn btn-primary" type="button">Nộp bài và chấm điểm</button><button id="retry-quiz" class="btn btn-plain hidden" type="button">Làm lại</button></div></section>
 </section>
 <section id="editor" class="hidden space-y-5"><div class="flex justify-between items-start gap-3"><div><h1 class="text-2xl sm:text-3xl font-extrabold">Thêm ngày học mới</h1><p class="text-sm text-slate-600 mt-2">Mỗi ngày gồm câu dẫn nhập, bài đọc, bản dịch, ví dụ C, mô phỏng và trắc nghiệm.</p></div><button id="back-learn" class="btn btn-plain">Quay lại</button></div><form id="lesson-form" class="space-y-5" novalidate><div class="card p-5 space-y-4"><h2 class="font-bold text-lg">1. Thông tin bài đọc</h2><div class="grid sm:grid-cols-2 gap-4"><div><label class="label" for="f-day">Ngày học (Day)</label><input id="f-day" class="input" type="number" min="1" max="9999" required></div><div><label class="label" for="f-topic">Chủ đề tiếng Anh</label><input id="f-topic" class="input" required placeholder="How an Array Works"></div></div><div><label class="label" for="f-question">Question – Câu hỏi dẫn nhập</label><input id="f-question" class="input" required></div><div><label class="label" for="f-question-vi">Dịch câu hỏi</label><input id="f-question-vi" class="input" required></div><div><label class="label" for="f-passage">Reading – Đoạn tiếng Anh</label><textarea id="f-passage" class="input" rows="6" required></textarea></div><div><label class="label" for="f-translation">Dịch đoạn văn tiếng Việt</label><textarea id="f-translation" class="input" rows="6" required></textarea></div></div><div class="card p-5 space-y-4"><h2 class="font-bold text-lg">2. Ví dụ C và mô phỏng</h2><div><label class="label" for="f-code">Mã C (hiển thị và sao chép)</label><textarea id="f-code" class="input font-mono text-sm" rows="5" required></textarea></div><p class="text-sm text-slate-600">Chọn loại vòng lặp và cấu hình khớp với mã C. Mô phỏng hỗ trợ lệnh in biến, bước tăng dương và điều kiện biến &lt;= giới hạn. Với do-while, thân vòng lặp luôn chạy ít nhất một lần.</p><div><label for="f-type" class="label">Loại vòng lặp</label><select id="f-type" class="input"><option value="for">for — kiểm tra trước</option><option value="while">while — kiểm tra trước</option><option value="do-while">do-while — chạy trước, kiểm tra sau</option></select></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><div><label for="f-var" class="label">Tên biến</label><input id="f-var" class="input" placeholder="i" value="i"></div><div><label for="f-start" class="label">Bắt đầu</label><input id="f-start" class="input" type="number" value="1"></div><div><label for="f-end" class="label">Giới hạn</label><input id="f-end" class="input" type="number" value="5"></div><div><label for="f-increment" class="label">Bước nhảy (+)</label><input id="f-increment" class="input" type="number" min="1" value="1"></div></div><label class="flex gap-2 items-center text-sm"><input type="checkbox" id="f-sim-enabled" checked> Bật mô phỏng theo cấu hình trên (giới hạn tối đa 100 lần lặp)</label></div><div class="card p-5 space-y-4"><div class="flex flex-wrap justify-between items-center gap-2"><h2 class="font-bold text-lg">3. Reading Comprehension – Câu hỏi trắc nghiệm</h2><button id="add-question" type="button" class="btn btn-light">+ Thêm câu hỏi</button></div><div id="question-editor" class="space-y-4"></div></div><div class="flex gap-3 flex-wrap"><button type="submit" class="btn btn-primary">Lưu ngày học</button><button id="export-lessons" type="button" class="btn btn-plain">Xuất JSON sao lưu</button><label class="btn btn-plain cursor-pointer">Nhập JSON <input id="import-lessons" type="file" accept="application/json,.json" class="hidden"></label></div><p class="text-sm text-slate-500">Bài mới được lưu ngay trên trình duyệt này (localStorage). Muốn chuyển sang máy khác, hãy xuất/nhập JSON; dữ liệu không tự đồng bộ lên GitHub.</p></form></section>
@@ -48,19 +83,27 @@
 'use strict';
 const DAY3={day:3,topic:'How a For Loop Works',question:'Can you explain how a for loop works in C?',questionVi:'Bạn có thể giải thích vòng lặp for hoạt động như thế nào trong C không?',passage:'A for loop is used to repeat a block of code. It has three main parts: initialization, condition, and update. First, the program creates a variable and gives it a starting value. Next, it checks the condition. If the condition is true, the code inside the loop runs. After that, the variable is updated, and the condition is checked again. This process continues until the condition becomes false. For example, a for loop can print numbers from one to five or calculate their sum. It helps programmers write shorter code and avoid repeating the same instructions many times.',translation:'Vòng lặp for được sử dụng để lặp lại một khối lệnh. Nó có ba phần chính: khởi tạo, điều kiện và cập nhật. Đầu tiên, chương trình tạo một biến và gán giá trị ban đầu. Tiếp theo, chương trình kiểm tra điều kiện. Nếu điều kiện đúng, các lệnh bên trong vòng lặp sẽ chạy. Sau đó, biến được cập nhật và điều kiện được kiểm tra lại. Quá trình tiếp tục cho đến khi điều kiện sai. Ví dụ, vòng lặp for có thể in các số từ 1 đến 5 hoặc tính tổng của chúng. Nó giúp lập trình viên viết code ngắn hơn và tránh lặp lại nhiều lần cùng một lệnh.',code:'for (int i = 1; i <= 5; i++) {\n    printf("%d ", i);\n}',sim:{enabled:true,type:'for',varName:'i',start:1,end:5,increment:1},questions:[{text:'What are the three main parts of a for loop?',options:['Input, output, and return','Initialization, condition, and update','Variable, function, and array'],correct:1,explanation:'It has three main parts: initialization, condition, and update. (Khởi tạo, điều kiện và cập nhật).'}, {text:'What happens when the condition is true?',options:['The code inside the loop runs.','The program always ends.','The variable is deleted.'],correct:0,explanation:'If the condition is true, the code inside the loop runs. (Khi điều kiện đúng, thân vòng lặp được thực thi).'}, {text:'When does the for loop stop normally?',options:['When the variable is created','After the first iteration','When the condition becomes false'],correct:2,explanation:'This process continues until the condition becomes false. (Vòng lặp dừng khi điều kiện sai).'}]};
 const DAY4={day:4,topic:'How a While Loop Works',question:'Can you explain how a while loop works in C?',questionVi:'Bạn có thể giải thích vòng lặp while hoạt động như thế nào trong C không?',passage:'A while loop is used to repeat a block of code as long as a condition is true. Unlike a for loop, it usually checks only the condition at the start of each step. First, the program evaluates the condition. If it is true, the code inside the loop runs. Inside the loop, the variable is normally updated so the condition can eventually become false. If the condition never becomes false, the program enters an infinite loop. A while loop is very useful when programmers do not know the exact number of repetitions in advance.',translation:'Vòng lặp while được sử dụng để lặp lại một khối lệnh chừng nào điều kiện còn đúng. Khác với vòng lặp for, nó thường chỉ kiểm tra điều kiện ở đầu mỗi bước. Đầu tiên, chương trình đánh giá điều kiện. Nếu điều kiện đúng, các lệnh bên trong vòng lặp sẽ chạy. Bên trong vòng lặp, biến thường được cập nhật để điều kiện cuối cùng có thể trở thành sai. Nếu điều kiện không bao giờ sai, chương trình sẽ rơi vào vòng lặp vô hạn. Vòng lặp while rất hữu ích khi lập trình viên không biết trước số lần lặp chính xác.',code:'int i = 1;\nwhile (i <= 5) {\n    printf("%d ", i);\n    i++;\n}',sim:{enabled:true,type:'while',varName:'i',start:1,end:5,increment:1},questions:[{text:'When does a while loop run its code?',options:['When the condition is false','As long as the condition is true','Only one time'],correct:1,explanation:'A while loop repeats its body as long as its condition is true. (Vòng lặp chạy chừng nào điều kiện còn đúng).'},{text:'What happens if the condition never becomes false?',options:['The program enters an infinite loop.','The compiler fixes it automatically.','The variable resets to zero.'],correct:0,explanation:'If the condition never becomes false, the loop may continue forever. (Chương trình có thể rơi vào vòng lặp vô hạn).'}, {text:'When is a while loop especially useful?',options:['When you only need to print text once','When you do not know the exact number of repetitions in advance','When you do not want to use any variables'],correct:1,explanation:'A while loop is useful when the exact number of repetitions is unknown in advance. (Khi chưa biết trước chính xác số lần lặp).'}]};
-const DAY5={"day":5,"topic":"How a Do-While Loop Works","question":"Can you explain how a do-while loop works in C?","questionVi":"Bạn có thể giải thích vòng lặp do-while hoạt động như thế nào trong C không?","passage":"A do-while loop repeats a block of code while a condition is true. Unlike a while loop, it checks the condition after running the code. This means the loop always runs at least once. First, the program executes the statements inside the loop. Next, it checks the condition. If the condition is true, the loop runs again. If it is false, the loop stops. An update inside the loop can make the condition become false. A do-while loop is useful for showing a menu and asking for input again. Remember to put a semicolon after the condition in C.","translation":"Vòng lặp do-while lặp lại một khối lệnh khi điều kiện còn đúng. Khác với vòng lặp while, nó kiểm tra điều kiện sau khi chạy khối lệnh. Điều này có nghĩa là thân vòng lặp luôn chạy ít nhất một lần. Đầu tiên, chương trình thực thi các câu lệnh bên trong vòng lặp. Tiếp theo, chương trình kiểm tra điều kiện. Nếu điều kiện đúng, vòng lặp chạy lại. Nếu điều kiện sai, vòng lặp dừng. Một thao tác cập nhật bên trong vòng lặp có thể làm cho điều kiện trở thành sai. Vòng lặp do-while hữu ích để hiển thị menu và yêu cầu nhập dữ liệu lại. Hãy nhớ đặt dấu chấm phẩy sau dấu ngoặc đóng của điều kiện trong C.","code":"int i = 1;\ndo {\n    printf(\"%d \", i);\n    i++;\n} while (i <= 5);","sim":{"enabled":true,"type":"do-while","varName":"i","start":1,"end":5,"increment":1},"questions":[{"text":"When does a do-while loop check its condition?","options":["Before running the code inside the loop","After running the code inside the loop","Only before the program starts"],"correct":1,"explanation":"The condition is checked after the loop body runs. (Điều kiện được kiểm tra sau khi thân vòng lặp chạy)."},{"text":"What happens if the condition is false at the first check?","options":["The loop stops after running its body once.","The loop body never runs.","The compiler repeats the loop forever."],"correct":0,"explanation":"The body runs before the first condition check, so it has already run once. (Thân vòng lặp chạy trước lần kiểm tra điều kiện đầu tiên, nên nó đã chạy một lần)."},{"text":"What must come after while (condition) in a do-while loop in C?","options":["A comma (,)","A colon (:)","A semicolon (;)"],"correct":2,"explanation":"The C syntax ends with while (condition);, including a semicolon. (Cú pháp trong C kết thúc bằng while (condition);, có dấu chấm phẩy)."}]};
+const PREVIOUS_DAY5={"day":5,"topic":"How a Do-While Loop Works","question":"Can you explain how a do-while loop works in C?","questionVi":"Bạn có thể giải thích vòng lặp do-while hoạt động như thế nào trong C không?","passage":"A do-while loop repeats a block of code while a condition is true. Unlike a while loop, it checks the condition after running the code. This means the loop always runs at least once. First, the program executes the statements inside the loop. Next, it checks the condition. If the condition is true, the loop runs again. If it is false, the loop stops. An update inside the loop can make the condition become false. A do-while loop is useful for showing a menu and asking for input again. Remember to put a semicolon after the condition in C.","translation":"Vòng lặp do-while lặp lại một khối lệnh khi điều kiện còn đúng. Khác với vòng lặp while, nó kiểm tra điều kiện sau khi chạy khối lệnh. Điều này có nghĩa là thân vòng lặp luôn chạy ít nhất một lần. Đầu tiên, chương trình thực thi các câu lệnh bên trong vòng lặp. Tiếp theo, chương trình kiểm tra điều kiện. Nếu điều kiện đúng, vòng lặp chạy lại. Nếu điều kiện sai, vòng lặp dừng. Một thao tác cập nhật bên trong vòng lặp có thể làm cho điều kiện trở thành sai. Vòng lặp do-while hữu ích để hiển thị menu và yêu cầu nhập dữ liệu lại. Hãy nhớ đặt dấu chấm phẩy sau dấu ngoặc đóng của điều kiện trong C.","code":"int i = 1;\ndo {\n    printf(\"%d \", i);\n    i++;\n} while (i <= 5);","sim":{"enabled":true,"type":"do-while","varName":"i","start":1,"end":5,"increment":1},"questions":[{"text":"When does a do-while loop check its condition?","options":["Before running the code inside the loop","After running the code inside the loop","Only before the program starts"],"correct":1,"explanation":"The condition is checked after the loop body runs. (Điều kiện được kiểm tra sau khi thân vòng lặp chạy)."},{"text":"What happens if the condition is false at the first check?","options":["The loop stops after running its body once.","The loop body never runs.","The compiler repeats the loop forever."],"correct":0,"explanation":"The body runs before the first condition check, so it has already run once. (Thân vòng lặp chạy trước lần kiểm tra điều kiện đầu tiên, nên nó đã chạy một lần)."},{"text":"What must come after while (condition) in a do-while loop in C?","options":["A comma (,)","A colon (:)","A semicolon (;)"],"correct":2,"explanation":"The C syntax ends with while (condition);, including a semicolon. (Cú pháp trong C kết thúc bằng while (condition);, có dấu chấm phẩy)."}]};
+const DAY5={"day":5,"level":"A2","topic":"How a Do-While Loop Works","question":"How does a do-while loop work?","questionVi":"Vòng lặp do-while hoạt động như thế nào?","passage":"A do-while loop runs the code first and checks the condition after that. It always runs at least once. For example, a program asks the user to enter a positive number. If the number is zero or negative, it asks again. When the user enters a positive number, the loop stops.","translation":"Vòng lặp do-while chạy khối lệnh trước rồi kiểm tra điều kiện. Thân vòng lặp luôn chạy ít nhất một lần. Ví dụ, chương trình yêu cầu người dùng nhập một số dương. Nếu nhập số 0 hoặc số âm, chương trình yêu cầu nhập lại. Khi người dùng nhập số dương, vòng lặp kết thúc.","code":"#include <stdio.h>\n\nint main(void) {\n    int n;\n\n    do {\n        printf(\"Nhap so duong: \");\n        scanf(\"%d\", &n);\n    } while (n <= 0);\n\n    printf(\"So hop le: %d\\n\", n);\n    return 0;\n}","codeNote":"Ví dụ này giả sử người dùng nhập số nguyên.","sim":{"enabled":true,"type":"do-while","mode":"positive-input","varName":"n"},"questions":[{"type":"true-false","text":"A do-while loop always runs at least once.","textVi":"Thân vòng lặp do-while luôn chạy ít nhất một lần.","options":["True — Đúng","False — Sai"],"correct":0,"explanation":"True. The code runs before the first condition check. (Đúng. Khối lệnh chạy trước lần kiểm tra điều kiện đầu tiên)."},{"type":"fill-blank","text":"The loop checks the condition ______ running the code.","textVi":"Vòng lặp kiểm tra điều kiện ______ khi chạy khối lệnh.","options":["before (trước)","after (sau)"],"correct":1,"explanation":"After. A do-while loop runs the code first, then checks the condition. (Sau. Vòng lặp chạy khối lệnh trước, rồi kiểm tra điều kiện)."},{"type":"short-answer","text":"You enter −2, then 0, then 5. How many times does the program ask for a number?","textVi":"Bạn nhập lần lượt −2, 0, 5. Chương trình yêu cầu nhập bao nhiêu lần?","answer":"3","inputMode":"numeric","explanation":"3 times. It asks again after −2 and 0, then stops after 5. (3 lần. Chương trình yêu cầu nhập lại sau −2 và 0, rồi dừng sau khi nhập 5)."}]};
 const KEY='vc-english-ai-lessons-v1', $=id=>document.getElementById(id);let lessons={3:DAY3,4:DAY4,5:DAY5},current=3,results=null,speech=null,timer=null,sim=null;const clone=x=>JSON.parse(JSON.stringify(x));
 function notice(message,isError=false){const el=$('notices');el.textContent=message;el.className='rounded-xl p-3 text-sm '+(isError?'bg-rose-50 border border-rose-200 text-rose-700':'bg-blue-50 border border-blue-200 text-blue-700');}
 function validLesson(x) {
   return x && Number.isSafeInteger(x.day) && x.day >= 1 && x.day <= 9999
     && ['topic','question','questionVi','passage','translation','code'].every(k => typeof x[k] === 'string' && x[k].trim() && x[k].length <= 20000)
-    && Array.isArray(x.questions) && x.questions.length >= 1 && x.questions.length <= 100
-    && x.questions.every(q => q && typeof q.text === 'string' && q.text.trim() && q.text.length <= 2000
-      && Array.isArray(q.options) && q.options.length === 3 && q.options.every(o => typeof o === 'string' && o.trim() && o.length <= 2000)
-      && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 3 && typeof q.explanation === 'string' && q.explanation.length <= 4000)
+    && (x.level === undefined || (typeof x.level === 'string' && x.level.trim() && x.level.length <= 30))
+    && (x.codeNote === undefined || (typeof x.codeNote === 'string' && x.codeNote.length <= 1000))
+    && Array.isArray(x.questions) && x.questions.length >= 1 && x.questions.length <= 100 && x.questions.every(validQuestion)
     && validSimulation(x.sim);
 }
+function sameLessonData(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(k => Object.prototype.hasOwnProperty.call(b, k) && sameLessonData(a[k], b[k]));
+}
 function normalizeStoredLesson(x) {
+  // Update only unchanged copies of the previous built-in Day5.
+  if (x.day === 5 && sameLessonData(x, PREVIOUS_DAY5)) return clone(DAY5);
   // Upgrade only an unchanged copy of the previously bundled Day 4.
   // Keep every user-authored lesson and every other storage key intact.
   const sameText = ['topic','question','questionVi','passage','translation'].every(k => x[k] === DAY4[k]);
@@ -80,7 +123,10 @@ function refreshDays(){const s=$('day-select');s.replaceChildren();for(const day
 function render() {
   stopVoice(); stopAuto(); results = null;
   const l = lessons[current];
-  $('simulation-section').classList.toggle('hidden', !l.sim.enabled);
+  const inputMode = l.sim.enabled && l.sim.mode === 'positive-input';
+  $('simulation-section').classList.toggle('hidden', !l.sim.enabled || inputMode);
+  $('input-sim-section').classList.toggle('hidden', !inputMode);
+  $('lesson-level').textContent = l.level || 'A2–B1';
   refreshDays();
   document.title = 'Day ' + current + ' – ' + l.topic + ' | VC English AI';
   $('reading-title').textContent = 'Day ' + current + ' · Reading – ' + l.topic + ' (' + l.passage.trim().split(/\s+/).length + ' từ)';
@@ -92,15 +138,257 @@ function render() {
   $('toggle-trans').textContent = 'Ẩn bản dịch';
   $('toggle-trans').setAttribute('aria-expanded', 'true');
   $('code-view').textContent = l.code;
+  $('example-note').textContent = l.codeNote || '';
+  $('example-note').classList.toggle('hidden', !l.codeNote);
   $('example-result').classList.toggle('hidden', !l.sim.enabled);
-  if (l.sim.enabled) $('example-output').textContent = Array.from({ length: iterationCount(l.sim) }, (_, i) => l.sim.start + i * l.sim.increment).join(' ') || '(không in giá trị nào)';
+  if (inputMode) $('example-output').textContent = 'Nhập −2, 0, 5 → So hop le: 5';
+  else if (l.sim.enabled) $('example-output').textContent = Array.from({ length: iterationCount(l.sim) }, (_, i) => l.sim.start + i * l.sim.increment).join(' ') || '(không in giá trị nào)';
   $('copy-code').textContent = 'Sao chép';
   $('quiz-count').textContent = 'Reading Comprehension – ' + l.questions.length + ' Questions';
-  renderQuiz(); configureSimulation(); resetSim();
+  renderQuiz(); configureSimulation(); resetSim(); resetInputSimulation();
   try { const url = new URL(window.location.href); url.searchParams.set('day', String(current)); window.history.replaceState(null, '', url); } catch (e) {}
 }
-function renderQuiz(){results=null;const form=$('quiz-form');form.replaceChildren();const l=lessons[current];l.questions.forEach((q,idx)=>{const card=document.createElement('section');card.className='card p-5 space-y-3';const h=document.createElement('h3');h.className='font-bold text-base';h.textContent='Question '+(idx+1)+'. '+q.text;card.append(h);q.options.forEach((opt,j)=>{const label=document.createElement('label');label.className='option flex gap-3 items-center border rounded-xl p-3 cursor-pointer hover:bg-blue-50';const input=document.createElement('input');input.type='radio';input.name='q'+idx;input.value=String(j);input.addEventListener('change',()=>{if(results!==null)return;Array.from(card.querySelectorAll('.option')).forEach(el=>el.classList.remove('selected'));label.classList.add('selected')});const span=document.createElement('span');span.textContent=String.fromCharCode(65+j)+'. '+opt;label.append(input,span);card.append(label)});const feedback=document.createElement('div');feedback.className='feedback hidden rounded-xl p-3 text-sm';card.append(feedback);form.append(card)});$('score').classList.add('hidden');$('retry-quiz').classList.add('hidden');$('submit-quiz').classList.remove('hidden')}
-function grade(){if(results!==null)return;const l=lessons[current];const cards=Array.from($('quiz-form').children);const answers=cards.map(c=>{const el=c.querySelector('input:checked');return el?Number(el.value):null});if(answers.includes(null)){notice('Vui lòng trả lời đủ '+answers.length+' câu trước khi nộp.',true);return}let correct=0;answers.forEach((val,i)=>{const q=l.questions[i],card=cards[i];if(val===q.correct)correct++;Array.from(card.querySelectorAll('.option')).forEach((label,j)=>{label.classList.remove('selected');if(j===q.correct)label.classList.add('correct');else if(j===val)label.classList.add('wrong');label.querySelector('input').disabled=true});const f=card.querySelector('.feedback');f.classList.remove('hidden');f.classList.add(val===q.correct?'bg-emerald-50':'bg-rose-50');f.textContent=(val===q.correct?'Chính xác! ':'Chưa đúng. Đáp án: '+String.fromCharCode(65+q.correct)+'. ')+q.explanation});results=correct;const banner=$('score');banner.classList.remove('hidden');banner.textContent='Điểm số: '+correct+'/'+l.questions.length+' ('+Math.round(correct/l.questions.length*100)+'%). '+(correct===l.questions.length?'Xuất sắc!':'Xem lại phần giải thích và thử lại nhé.');$('submit-quiz').classList.add('hidden');$('retry-quiz').classList.remove('hidden');$('notices').classList.add('hidden')}
+function questionType(q) {
+  return q.type === undefined ? 'multiple-choice' : q.type;
+}
+
+function normalizedShortAnswer(value) {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+function validQuestion(q) {
+  if (!q || typeof q !== 'object' || Array.isArray(q)) return false;
+  if (typeof q.text !== 'string' || !q.text.trim() || q.text.length > 2000) return false;
+  if (q.textVi !== undefined && (typeof q.textVi !== 'string' || q.textVi.length > 2000)) return false;
+  if (typeof q.explanation !== 'string' || q.explanation.length > 4000) return false;
+  const type = questionType(q);
+  if (!['multiple-choice', 'true-false', 'fill-blank', 'short-answer'].includes(type)) return false;
+  if (type === 'short-answer') {
+    const validAnswer = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 200;
+    return validAnswer(q.answer)
+      && (q.aliases === undefined || (Array.isArray(q.aliases) && q.aliases.length <= 10 && q.aliases.every(validAnswer)))
+      && (q.inputMode === undefined || ['text', 'numeric', 'decimal'].includes(q.inputMode));
+  }
+  return Array.isArray(q.options)
+    && q.options.length >= 2 && q.options.length <= 4
+    && (type !== 'true-false' || q.options.length === 2)
+    && q.options.every(option => typeof option === 'string' && option.trim().length > 0 && option.length <= 2000)
+    && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length;
+}
+
+function isCorrectAnswer(q, answer) {
+  if (questionType(q) === 'short-answer') {
+    const normalized = normalizedShortAnswer(answer);
+    return normalized !== '' && [q.answer, ...(q.aliases || [])].some(expected => normalized === normalizedShortAnswer(expected));
+  }
+  return Number.isInteger(answer) && answer === q.correct;
+}
+
+function correctAnswerLabel(q) {
+  const type = questionType(q);
+  if (type === 'short-answer') return q.answer;
+  return (type === 'multiple-choice' ? String.fromCharCode(65 + q.correct) + '. ' : '') + q.options[q.correct];
+}
+
+function readQuestionAnswer(card, q) {
+  const type = questionType(q);
+  if (type === 'short-answer') {
+    const value = card.querySelector('.quiz-answer').value;
+    return value.trim() === '' ? null : value;
+  }
+  if (type === 'fill-blank') {
+    const value = card.querySelector('select').value;
+    return value === '' ? null : Number(value);
+  }
+  const selected = card.querySelector('input:checked');
+  return selected ? Number(selected.value) : null;
+}
+
+function clearQuestionError(card) {
+  const error = card.querySelector('.quiz-error');
+  error.textContent = '';
+  error.classList.add('hidden');
+  card.querySelectorAll('input,select').forEach(control => control.removeAttribute('aria-invalid'));
+}
+
+function renderQuiz(event) {
+  results = null;
+  const form = $('quiz-form');
+  form.replaceChildren();
+  form.noValidate = true;
+  form.onsubmit = submitEvent => { submitEvent.preventDefault(); grade(); };
+  form.onkeydown = keyEvent => {
+    if (keyEvent.key === 'Enter' && keyEvent.target.matches('input[type="text"]')) {
+      keyEvent.preventDefault();
+      grade();
+    }
+  };
+  const labels = {
+    'multiple-choice': 'Multiple choice · Trắc nghiệm',
+    'true-false': 'True / False · Đúng / Sai',
+    'fill-blank': 'Fill in the blank · Điền từ',
+    'short-answer': 'Short answer · Trả lời ngắn'
+  };
+  lessons[current].questions.forEach((q, idx) => {
+    const type = questionType(q), name = 'q' + idx;
+    const card = document.createElement('section');
+    card.className = 'card p-5 space-y-3';
+    card.id = name + '-card';
+    const format = document.createElement('p');
+    format.className = 'text-xs font-bold text-blue-700';
+    format.textContent = labels[type];
+    const heading = document.createElement('h3');
+    heading.id = name + '-title';
+    heading.className = 'font-bold text-base';
+    heading.lang = 'en';
+    heading.textContent = 'Question ' + (idx + 1) + '. ' + q.text;
+    card.append(format, heading);
+    if (q.textVi) {
+      const translation = document.createElement('p');
+      translation.id = name + '-translation';
+      translation.className = 'text-sm text-slate-600';
+      translation.textContent = q.textVi;
+      card.append(translation);
+    }
+    const descriptionIds = (q.textVi ? name + '-translation ' : '') + name + '-error';
+    if (type === 'multiple-choice' || type === 'true-false') {
+      const group = document.createElement('div');
+      group.className = 'space-y-3';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-labelledby', heading.id);
+      group.setAttribute('aria-describedby', descriptionIds);
+      q.options.forEach((option, optionIndex) => {
+        const label = document.createElement('label');
+        label.className = 'option flex gap-3 items-center border rounded-xl p-3 cursor-pointer hover:bg-blue-50';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.id = name + '-option-' + optionIndex;
+        input.name = name;
+        input.value = String(optionIndex);
+        input.required = true;
+        input.setAttribute('aria-describedby', descriptionIds);
+        input.addEventListener('change', () => {
+          if (results !== null) return;
+          clearQuestionError(card);
+          card.querySelectorAll('.option').forEach(node => node.classList.remove('selected'));
+          label.classList.add('selected');
+        });
+        const text = document.createElement('span');
+        text.textContent = (type === 'multiple-choice' ? String.fromCharCode(65 + optionIndex) + '. ' : '') + option;
+        label.append(input, text);
+        group.append(label);
+      });
+      card.append(group);
+    } else {
+      const label = document.createElement('label');
+      label.className = 'label';
+      label.htmlFor = name + '-answer';
+      label.textContent = 'Câu trả lời cho câu ' + (idx + 1);
+      const control = document.createElement(type === 'fill-blank' ? 'select' : 'input');
+      control.id = name + '-answer';
+      control.name = name;
+      control.className = 'input quiz-answer option';
+      control.required = true;
+      control.setAttribute('aria-describedby', descriptionIds);
+      if (type === 'fill-blank') {
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '— Chọn từ để điền —';
+        control.append(placeholder);
+        q.options.forEach((option, optionIndex) => {
+          const item = document.createElement('option');
+          item.value = String(optionIndex);
+          item.textContent = option;
+          control.append(item);
+        });
+        control.value = '';
+      } else {
+        control.type = 'text';
+        control.inputMode = q.inputMode || 'text';
+        control.maxLength = 200;
+        control.autocomplete = 'off';
+        control.spellcheck = false;
+        control.placeholder = 'Nhập câu trả lời của bạn';
+      }
+      const clear = () => { if (results === null) clearQuestionError(card); };
+      control.addEventListener('input', clear);
+      control.addEventListener('change', clear);
+      card.append(label, control);
+    }
+    const error = document.createElement('p');
+    error.id = name + '-error';
+    error.className = 'quiz-error hidden rounded-xl p-3 text-sm bg-amber-50 text-amber-900 border border-amber-200';
+    error.setAttribute('role', 'alert');
+    const feedback = document.createElement('div');
+    feedback.id = name + '-feedback';
+    feedback.className = 'feedback hidden rounded-xl p-3 text-sm';
+    card.append(error, feedback);
+    form.append(card);
+  });
+  $('score').classList.add('hidden');
+  $('score').textContent = '';
+  $('retry-quiz').classList.add('hidden');
+  $('submit-quiz').classList.remove('hidden');
+  if (event && event.currentTarget && event.currentTarget.id === 'retry-quiz') {
+    const first = form.querySelector('input,select');
+    if (first) first.focus();
+  }
+}
+
+function grade() {
+  if (results !== null) return;
+  const questions = lessons[current].questions;
+  const cards = Array.from($('quiz-form').children);
+  const answers = cards.map((card, idx) => readQuestionAnswer(card, questions[idx]));
+  let firstMissing = null;
+  answers.forEach((answer, idx) => {
+    const card = cards[idx];
+    clearQuestionError(card);
+    if (answer !== null) return;
+    const error = card.querySelector('.quiz-error');
+    error.textContent = questionType(questions[idx]) === 'short-answer'
+      ? 'Vui lòng nhập câu trả lời cho câu này.'
+      : 'Vui lòng chọn câu trả lời cho câu này.';
+    error.classList.remove('hidden');
+    card.querySelectorAll('input,select').forEach(control => control.setAttribute('aria-invalid', 'true'));
+    if (!firstMissing) firstMissing = card;
+  });
+  if (firstMissing) {
+    firstMissing.querySelector('input,select').focus({ preventScroll: true });
+    firstMissing.scrollIntoView({ block: 'center' });
+    return;
+  }
+  let correct = 0;
+  answers.forEach((answer, idx) => {
+    const q = questions[idx], card = cards[idx], type = questionType(q);
+    const isCorrect = isCorrectAnswer(q, answer);
+    if (isCorrect) correct++;
+    card.querySelectorAll('input,select').forEach(control => { control.disabled = true; });
+    if (type === 'multiple-choice' || type === 'true-false') {
+      card.querySelectorAll('.option').forEach((label, optionIndex) => {
+        label.classList.remove('selected', 'cursor-pointer', 'hover:bg-blue-50');
+        label.classList.add('cursor-default');
+        if (optionIndex === q.correct) label.classList.add('correct');
+        else if (optionIndex === answer) label.classList.add('wrong');
+      });
+    } else {
+      card.querySelector('.quiz-answer').classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    const feedback = card.querySelector('.feedback');
+    feedback.className = 'feedback rounded-xl p-3 text-sm ' + (isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900');
+    feedback.textContent = (isCorrect ? 'Chính xác! ' : 'Chưa đúng. Đáp án đúng: ' + correctAnswerLabel(q) + '. ') + q.explanation;
+  });
+  results = correct;
+  const banner = $('score');
+  banner.classList.remove('hidden');
+  banner.textContent = 'Điểm số: ' + correct + '/' + questions.length + ' (' + Math.round(correct / questions.length * 100) + '%). ' + (correct === questions.length ? 'Xuất sắc!' : 'Xem lại phần giải thích và thử lại nhé.');
+  banner.tabIndex = -1;
+  $('submit-quiz').classList.add('hidden');
+  $('retry-quiz').classList.remove('hidden');
+  $('notices').classList.add('hidden');
+  banner.focus({ preventScroll: true });
+  banner.scrollIntoView({ block: 'center' });
+}
 function loopType(cfg) { return cfg.type || 'for'; }
 
 function iterationCount(cfg) {
@@ -111,7 +399,9 @@ function iterationCount(cfg) {
 function validSimulation(cfg) {
   if (!cfg || typeof cfg !== 'object' || typeof cfg.enabled !== 'boolean') return false;
   if (cfg.type !== undefined && !['for', 'while', 'do-while'].includes(cfg.type)) return false;
+  if (cfg.mode !== undefined && cfg.mode !== 'positive-input') return false;
   if (!cfg.enabled) return true;
+  if (cfg.mode === 'positive-input') return cfg.type === 'do-while' && cfg.varName === 'n';
   if (typeof cfg.varName !== 'string' || !/^[a-zA-Z_][a-zA-Z0-9_]{0,30}$/.test(cfg.varName)) return false;
   if (![cfg.start, cfg.end, cfg.increment].every(Number.isSafeInteger) || cfg.increment <= 0 || cfg.increment > 10000) return false;
   const count = iterationCount(cfg);
@@ -127,7 +417,7 @@ function simulationConfig() {
 function configureSimulation() {
   const cfg = lessons[current].sim, type = loopType(cfg);
   $('steps').replaceChildren();
-  if (!cfg.enabled) return;
+  if (!cfg.enabled || cfg.mode === 'positive-input') return;
   const phases = type === 'do-while' ? ['init', 'body', 'update', 'cond'] : ['init', 'cond', 'body', 'update'];
   const titles = { init: 'Khởi tạo', cond: 'Kiểm tra điều kiện', body: 'Thân vòng lặp: in', update: 'Cập nhật biến' };
   const captions = {
@@ -198,7 +488,7 @@ function advanceSimulation(state, cfg) {
 function resetSim() {
   stopAuto();
   sim = initialSimulation();
-  if (lessons[current].sim.enabled) paintSim();
+  if (lessons[current].sim.enabled && lessons[current].sim.mode !== 'positive-input') paintSim();
 }
 
 function paintSim() {
@@ -235,13 +525,137 @@ function paintSim() {
 }
 
 function nextStep() {
-  if (!lessons[current].sim.enabled) { stopAuto(); return; }
+  if (!lessons[current].sim.enabled || lessons[current].sim.mode === 'positive-input') { stopAuto(); return; }
   sim = advanceSimulation(sim, simulationConfig());
   paintSim();
   if (sim.phase === 'done') stopAuto();
 }
+// Positive-integer input demo. The browser validates the text before simulating scanf.
+const INPUT_SIM_HISTORY_LIMIT = 24;
+const INPUT_SIM_PROMPT = 'Nhap so duong: ';
+
+// Non-positive integers are valid submissions: they make the do-while repeat.
+function parsePositiveInputInteger(raw) {
+  const input = typeof raw === 'string' ? raw.trim().replace(/^−/, '-') : '';
+  if (typeof raw !== 'string' || raw.length > 32 || !/^[+-]?\d+$/.test(input)) {
+    return { ok: false, error: 'Chưa gửi vào mô phỏng. Hãy nhập một số nguyên, ví dụ -2, 0 hoặc 5.' };
+  }
+  const value = Number(input);
+  if (!Number.isInteger(value) || value < -2147483648 || value > 2147483647) {
+    return { ok: false, error: 'Chưa gửi vào mô phỏng. Số phải nằm trong khoảng -2147483648 đến 2147483647.' };
+  }
+  return { ok: true, value: value === 0 ? 0 : value, input };
+}
+
+function initialInputSimulation() {
+  return { phase: 'input', n: null, attempts: 0, prompts: 1, condition: null, history: [], omitted: 0 };
+}
+
+function submitInputSimulation(state, raw) {
+  if (state.phase === 'done') {
+    return { ok: false, state, error: 'Vòng lặp đã kết thúc. Chọn Đặt lại để thử tiếp.' };
+  }
+  const parsed = parsePositiveInputInteger(raw);
+  if (!parsed.ok) return { ok: false, state, error: parsed.error };
+  const attempts = state.attempts + 1, condition = parsed.value <= 0;
+  const history = [...state.history, { attempt: attempts, input: parsed.input, n: parsed.value, condition }].slice(-INPUT_SIM_HISTORY_LIMIT);
+  return {
+    ok: true,
+    error: '',
+    state: {
+      phase: condition ? 'input' : 'done',
+      n: parsed.value,
+      attempts,
+      prompts: state.prompts + (condition ? 1 : 0),
+      condition,
+      history,
+      omitted: attempts - history.length
+    }
+  };
+}
+
+function inputSimulationTranscript(state) {
+  const lines = state.history.map(entry => INPUT_SIM_PROMPT + entry.input);
+  if (state.phase === 'done') return [...lines, 'So hop le: ' + state.n].join('\n') + '\n';
+  return [...lines, INPUT_SIM_PROMPT].join('\n');
+}
+
+let inputSimState = initialInputSimulation();
+let inputSimInitialized = false;
+function inputSimEl(name) { return document.getElementById('input-sim-' + name); }
+
+function clearInputSimulationError() {
+  inputSimEl('error').textContent = '';
+  inputSimEl('error').classList.add('hidden');
+  inputSimEl('number').removeAttribute('aria-invalid');
+}
+
+function paintInputSimulation() {
+  const state = inputSimState, done = state.phase === 'done';
+  const stageBase = 'border-2 rounded-xl p-3 min-w-0 ';
+  for (const name of ['input', 'condition', 'result']) {
+    const element = inputSimEl('stage-' + name);
+    const current = name === (done ? 'result' : 'input');
+    const checked = name === 'condition' && state.condition !== null;
+    element.className = stageBase + (current || checked ? (done ? 'border-emerald-400 bg-emerald-50' : 'border-blue-400 bg-blue-50') : 'border-slate-200 bg-slate-50');
+    if (current) element.setAttribute('aria-current', 'step'); else element.removeAttribute('aria-current');
+  }
+  inputSimEl('input-note').textContent = done ? 'Đã nhập ' + state.attempts + ' lần' : state.attempts ? 'Chờ lần nhập ' + (state.attempts + 1) : 'Chạy trước lần kiểm tra đầu';
+  inputSimEl('condition').textContent = state.condition === null ? 'Chưa kiểm tra' : state.n + ' <= 0: ' + (state.condition ? 'Đúng → nhập lại' : 'Sai → thoát');
+  inputSimEl('result').textContent = done ? 'So hop le: ' + state.n : 'Chờ số dương';
+  inputSimEl('value').textContent = 'n = ' + (state.n === null ? '—' : state.n);
+  inputSimEl('attempts').textContent = String(state.attempts);
+  inputSimEl('number').disabled = done;
+  inputSimEl('submit').disabled = done;
+  inputSimEl('status').textContent = done
+    ? 'Đã nhận số dương. Vòng lặp dừng sau ' + state.attempts + ' lần nhập.'
+    : state.attempts ? 'n <= 0 còn đúng. Vòng lặp yêu cầu nhập lại.' : 'Nhập một số để bắt đầu; thử lần lượt -2, 0, 5.';
+  inputSimEl('status').className = 'text-sm ' + (done ? 'text-emerald-800' : 'text-blue-800');
+  const transcript = inputSimEl('console');
+  transcript.textContent = inputSimulationTranscript(state);
+  transcript.scrollTop = transcript.scrollHeight;
+  inputSimEl('history-note').classList.toggle('hidden', state.omitted === 0);
+  inputSimEl('history-note').textContent = state.omitted ? 'Đang hiện ' + state.history.length + ' lần nhập gần nhất; đã ẩn ' + state.omitted + ' lần trước. Tổng số lần nhập vẫn được giữ.' : '';
+}
+
+function resetInputSimulation() {
+  inputSimState = initialInputSimulation();
+  if (!inputSimEl('section')) return;
+  inputSimEl('number').value = '';
+  clearInputSimulationError();
+  paintInputSimulation();
+}
+
+function initInputSimulation() {
+  if (inputSimInitialized || !inputSimEl('section')) return;
+  inputSimEl('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const result = submitInputSimulation(inputSimState, inputSimEl('number').value);
+    if (!result.ok) {
+      inputSimEl('error').textContent = result.error;
+      inputSimEl('error').classList.remove('hidden');
+      inputSimEl('number').setAttribute('aria-invalid', 'true');
+      if (!inputSimEl('number').disabled) inputSimEl('number').focus();
+      return;
+    }
+    inputSimState = result.state;
+    clearInputSimulationError();
+    paintInputSimulation();
+    if (inputSimState.phase !== 'done') {
+      inputSimEl('number').value = '';
+      inputSimEl('number').focus();
+    }
+  });
+  inputSimEl('number').addEventListener('input', clearInputSimulationError);
+  inputSimEl('reset').addEventListener('click', () => {
+    resetInputSimulation();
+    inputSimEl('number').focus();
+  });
+  inputSimInitialized = true;
+  resetInputSimulation();
+}
 function addQuestion(data){const idx=$('question-editor').children.length;if(idx>=100){notice('Tối đa 100 câu hỏi.',true);return}const outer=document.createElement('fieldset');outer.className='rounded-xl border p-4 space-y-3';const legend=document.createElement('legend');legend.className='font-bold px-2';legend.textContent='Câu hỏi '+(idx+1);outer.append(legend);function field(label,value,kind='input'){const wrap=document.createElement('div');const title=document.createElement('label');title.className='label';title.textContent=label;const el=document.createElement(kind);el.className='input';el.value=value||'';el.required=true;wrap.append(title,el);outer.append(wrap);return el}field('Câu hỏi tiếng Anh',data?.text);['A','B','C'].forEach((name,i)=>field('Đáp án '+name,data?.options?.[i]));const wrap=document.createElement('div');const lb=document.createElement('label');lb.className='label';lb.textContent='Đáp án đúng';const sel=document.createElement('select');sel.className='input';['A','B','C'].forEach((name,i)=>sel.add(new Option(name,String(i))));sel.value=String(data?.correct??0);wrap.append(lb,sel);outer.append(wrap);field('Giải thích (Anh/Việt)',data?.explanation,'textarea');const del=document.createElement('button');del.type='button';del.textContent='Xóa câu hỏi';del.className='btn btn-plain';del.onclick=()=>{if($('question-editor').children.length<=1){notice('Cần ít nhất một câu hỏi.',true);return}outer.remove();Array.from($('question-editor').children).forEach((el,i)=>el.querySelector('legend').textContent='Câu hỏi '+(i+1))};outer.append(del);$('question-editor').append(outer)}
-function showEditor(){stopVoice();stopAuto();$('learning').classList.add('hidden');$('editor').classList.remove('hidden');$('f-day').value=String(Math.max(...Object.keys(lessons).map(Number))+1);window.scrollTo({top:0,behavior:'smooth'})}
+function showEditor(){stopVoice();stopAuto();resetInputSimulation();$('learning').classList.add('hidden');$('editor').classList.remove('hidden');$('f-day').value=String(Math.max(...Object.keys(lessons).map(Number))+1);window.scrollTo({top:0,behavior:'smooth'})}
 function showLearn(){stopVoice();$('editor').classList.add('hidden');$('learning').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})}
 function formLesson(){const day=Number($('f-day').value),enabled=$('f-sim-enabled').checked,questions=Array.from($('question-editor').children).map(el=>{const fields=el.querySelectorAll('input,select,textarea');return{text:fields[0].value.trim(),options:[fields[1].value.trim(),fields[2].value.trim(),fields[3].value.trim()],correct:Number(fields[4].value),explanation:fields[5].value.trim()}});return{day,topic:$('f-topic').value.trim(),question:$('f-question').value.trim(),questionVi:$('f-question-vi').value.trim(),passage:$('f-passage').value.trim(),translation:$('f-translation').value.trim(),code:$('f-code').value.trim(),sim:{enabled,type:$('f-type').value,varName:$('f-var').value.trim(),start:Number($('f-start').value),end:Number($('f-end').value),increment:Number($('f-increment').value)},questions}}
 $('day-select').onchange=e=>{current=Number(e.target.value);render()};$('toggle-trans').onclick=()=>{const hidden=$('translation').classList.toggle('hidden');$('toggle-trans').textContent=hidden?'Hiện bản dịch':'Ẩn bản dịch';$('toggle-trans').setAttribute('aria-expanded',String(!hidden))};$('listen').onclick=()=>{if(!('speechSynthesis' in window)){notice('Trình duyệt không hỗ trợ tính năng đọc giọng nói.',true);return}if(speech){stopVoice();return}const u=new SpeechSynthesisUtterance(lessons[current].passage);u.lang='en-US';u.rate=.92;u.onstart=()=>{$('listen').textContent='■ Dừng đọc'};u.onend=()=>{if(speech===u)speech=null;$('listen').textContent='▶ Nghe đọc (TTS)'};u.onerror=()=>{if(speech===u){speech=null;notice('Không thể phát giọng đọc trên thiết bị này.',true)}$('listen').textContent='▶ Nghe đọc (TTS)'};speech=u;window.speechSynthesis.speak(u)};
@@ -250,8 +664,10 @@ $('step').onclick=()=>{stopAuto();nextStep()};$('auto').onclick=()=>{if(!lessons
 $('lesson-form').onsubmit=e=>{e.preventDefault();const x=formLesson();if(!validLesson(x)){notice('Dữ liệu bài học chưa hợp lệ. Cần đầy đủ nội dung, ít nhất một câu trắc nghiệm và mô phỏng tối đa 100 vòng lặp.',true);return}if(x.day===3){notice('Day 3 là bài mẫu gốc, không ghi đè được. Vui lòng chọn ngày khác.',true);return}if(lessons[x.day]&&!window.confirm('Day '+x.day+' đã tồn tại. Bạn muốn ghi đè bài học đã lưu?'))return;const previous=lessons[x.day];lessons[x.day]=clone(x);if(!save()){if(previous)lessons[x.day]=previous;else delete lessons[x.day];return}current=x.day;notice('Đã lưu Day '+x.day+' trên trình duyệt. Hãy xuất JSON để sao lưu.');showLearn()};
 $('export-lessons').onclick=()=>{const json=JSON.stringify({format:'vc-english-ai-lessons',version:1,lessons:Object.values(lessons).filter(x=>x.day!==3).sort((a,b)=>a.day-b.day)},null,2);const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='vc-english-ai-lessons.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
 $('import-lessons').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(file.size>2*1024*1024){notice('Tệp JSON quá lớn (tối đa 2 MB).',true);return}try{const obj=JSON.parse(await file.text());if(obj.format!=='vc-english-ai-lessons'||obj.version!==1||!Array.isArray(obj.lessons)||obj.lessons.length>500||!obj.lessons.every(x=>validLesson(x)&&x.day!==3)){notice('Dữ liệu JSON không đúng định dạng.',true);return}const incoming=clone(obj.lessons).map(normalizeStoredLesson);const overwritten=incoming.filter(x=>lessons[x.day]).length;if(overwritten&&!window.confirm('Có '+overwritten+' ngày trùng. Bạn muốn thay thế dữ liệu cũ?'))return;const backup=lessons;lessons={...lessons};incoming.forEach(x=>lessons[x.day]=x);if(!save()){lessons=backup;return}notice('Đã nhập '+incoming.length+' bài học.');refreshDays()}catch(err){notice('Không đọc được tệp JSON.',true)}};
+initInputSimulation();
 $('question-editor').replaceChildren();addQuestion();addQuestion();addQuestion();render();
 </script>
 </body>
 </html>
+
 

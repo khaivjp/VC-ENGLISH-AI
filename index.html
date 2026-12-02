@@ -12,10 +12,15 @@
 <main class="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
 <div id="notices" class="hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div>
 <section id="learning" class="space-y-6">
-<div class="flex flex-wrap gap-4 items-end justify-between"><div><div class="text-blue-600 font-semibold text-sm"><span id="lesson-level">A2–B1</span> · Embedded & Computer Engineering</div><h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Bài đọc tiếng Anh theo ngày</h1></div><div class="day-picker flex gap-2 items-center min-w-0"><label for="day-select" class="font-semibold text-sm">Chọn ngày</label><select id="day-select" class="input min-w-40"></select></div></div>
+<div class="flex flex-wrap gap-4 items-end justify-between"><div><div class="text-blue-600 font-semibold text-sm"><span id="lesson-level">A2–B1</span> · <span id="lesson-category">Embedded & Computer Engineering</span></div><h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Bài đọc tiếng Anh theo ngày</h1></div><div class="day-picker flex gap-2 items-center min-w-0"><label for="day-select" class="font-semibold text-sm">Chọn ngày</label><select id="day-select" class="input min-w-40"></select></div></div>
 <div class="card p-5 bg-blue-50 border-blue-200"><div class="text-blue-700 text-xs font-bold uppercase mb-2">Question</div><p id="lead-en" lang="en" class="font-bold text-lg"></p><p id="lead-vi" class="text-slate-600 italic text-sm mt-2"></p></div>
+<figure id="lesson-picture" class="card hidden" aria-describedby="lesson-image-caption">
+  <div id="lesson-image-frame" class="bg-slate-100"><img id="lesson-image" class="block w-full h-auto" alt="" decoding="async"></div>
+  <p id="lesson-image-error" class="hidden p-5 text-sm text-amber-900 bg-amber-50" role="status" aria-live="polite"></p>
+  <figcaption id="lesson-image-caption" class="px-5 py-3 text-sm text-slate-600 border-t border-slate-200"></figcaption>
+</figure>
 <article class="card"><div class="bg-slate-100 p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3"><h2 class="font-bold text-lg" id="reading-title"></h2><div class="flex flex-wrap gap-2"><button class="btn btn-light" id="listen">▶ Nghe đọc (TTS)</button><button class="btn btn-plain" id="toggle-trans" aria-controls="translation" aria-expanded="true">Ẩn bản dịch</button></div></div><div class="p-5 space-y-5"><blockquote id="passage" lang="en" class="border-l-4 border-blue-500 pl-4 leading-8 text-base sm:text-lg whitespace-pre-line"></blockquote><div id="translation" class="bg-slate-50 border rounded-xl p-4"><div class="text-xs font-bold text-slate-500 uppercase mb-2">Dịch tiếng Việt</div><p id="translation-text" class="leading-7 whitespace-pre-line"></p></div></div></article>
-<section class="card"><div class="p-4 bg-slate-100 flex justify-between items-center gap-2"><h2 class="font-bold">Ví dụ C</h2><button id="copy-code" class="btn btn-plain">Sao chép</button></div><pre class="bg-slate-900 text-slate-100 p-5 overflow-x-auto leading-7"><code id="code-view"></code></pre><p id="example-note" class="hidden px-5 pt-3 text-sm text-slate-600"></p><div id="example-result" class="px-5 py-4 flex flex-wrap items-center gap-3 border-t"><span class="font-bold text-sm">Kết quả ví dụ:</span><code id="example-output" class="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"></code></div></section>
+<section id="code-section" class="card"><div class="p-4 bg-slate-100 flex justify-between items-center gap-2"><h2 class="font-bold">Ví dụ C</h2><button id="copy-code" class="btn btn-plain">Sao chép</button></div><pre class="bg-slate-900 text-slate-100 p-5 overflow-x-auto leading-7"><code id="code-view"></code></pre><p id="example-note" class="hidden px-5 pt-3 text-sm text-slate-600"></p><div id="example-result" class="px-5 py-4 flex flex-wrap items-center gap-3 border-t"><span class="font-bold text-sm">Kết quả ví dụ:</span><code id="example-output" class="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5"></code></div></section>
 <section id="simulation-section" class="card" aria-labelledby="simulation-title">
   <div class="p-4 bg-slate-100 flex flex-wrap justify-between gap-3 items-center">
     <div><h2 id="simulation-title" class="font-bold">Nguyên lý hoạt động</h2><p id="sim-order" class="text-xs text-slate-600 mt-1"></p></div>
@@ -85,11 +90,67 @@ const DAY3={day:3,topic:'How a For Loop Works',question:'Can you explain how a f
 const DAY4={day:4,topic:'How a While Loop Works',question:'Can you explain how a while loop works in C?',questionVi:'Bạn có thể giải thích vòng lặp while hoạt động như thế nào trong C không?',passage:'A while loop is used to repeat a block of code as long as a condition is true. Unlike a for loop, it usually checks only the condition at the start of each step. First, the program evaluates the condition. If it is true, the code inside the loop runs. Inside the loop, the variable is normally updated so the condition can eventually become false. If the condition never becomes false, the program enters an infinite loop. A while loop is very useful when programmers do not know the exact number of repetitions in advance.',translation:'Vòng lặp while được sử dụng để lặp lại một khối lệnh chừng nào điều kiện còn đúng. Khác với vòng lặp for, nó thường chỉ kiểm tra điều kiện ở đầu mỗi bước. Đầu tiên, chương trình đánh giá điều kiện. Nếu điều kiện đúng, các lệnh bên trong vòng lặp sẽ chạy. Bên trong vòng lặp, biến thường được cập nhật để điều kiện cuối cùng có thể trở thành sai. Nếu điều kiện không bao giờ sai, chương trình sẽ rơi vào vòng lặp vô hạn. Vòng lặp while rất hữu ích khi lập trình viên không biết trước số lần lặp chính xác.',code:'int i = 1;\nwhile (i <= 5) {\n    printf("%d ", i);\n    i++;\n}',sim:{enabled:true,type:'while',varName:'i',start:1,end:5,increment:1},questions:[{text:'When does a while loop run its code?',options:['When the condition is false','As long as the condition is true','Only one time'],correct:1,explanation:'A while loop repeats its body as long as its condition is true. (Vòng lặp chạy chừng nào điều kiện còn đúng).'},{text:'What happens if the condition never becomes false?',options:['The program enters an infinite loop.','The compiler fixes it automatically.','The variable resets to zero.'],correct:0,explanation:'If the condition never becomes false, the loop may continue forever. (Chương trình có thể rơi vào vòng lặp vô hạn).'}, {text:'When is a while loop especially useful?',options:['When you only need to print text once','When you do not know the exact number of repetitions in advance','When you do not want to use any variables'],correct:1,explanation:'A while loop is useful when the exact number of repetitions is unknown in advance. (Khi chưa biết trước chính xác số lần lặp).'}]};
 const PREVIOUS_DAY5={"day":5,"topic":"How a Do-While Loop Works","question":"Can you explain how a do-while loop works in C?","questionVi":"Bạn có thể giải thích vòng lặp do-while hoạt động như thế nào trong C không?","passage":"A do-while loop repeats a block of code while a condition is true. Unlike a while loop, it checks the condition after running the code. This means the loop always runs at least once. First, the program executes the statements inside the loop. Next, it checks the condition. If the condition is true, the loop runs again. If it is false, the loop stops. An update inside the loop can make the condition become false. A do-while loop is useful for showing a menu and asking for input again. Remember to put a semicolon after the condition in C.","translation":"Vòng lặp do-while lặp lại một khối lệnh khi điều kiện còn đúng. Khác với vòng lặp while, nó kiểm tra điều kiện sau khi chạy khối lệnh. Điều này có nghĩa là thân vòng lặp luôn chạy ít nhất một lần. Đầu tiên, chương trình thực thi các câu lệnh bên trong vòng lặp. Tiếp theo, chương trình kiểm tra điều kiện. Nếu điều kiện đúng, vòng lặp chạy lại. Nếu điều kiện sai, vòng lặp dừng. Một thao tác cập nhật bên trong vòng lặp có thể làm cho điều kiện trở thành sai. Vòng lặp do-while hữu ích để hiển thị menu và yêu cầu nhập dữ liệu lại. Hãy nhớ đặt dấu chấm phẩy sau dấu ngoặc đóng của điều kiện trong C.","code":"int i = 1;\ndo {\n    printf(\"%d \", i);\n    i++;\n} while (i <= 5);","sim":{"enabled":true,"type":"do-while","varName":"i","start":1,"end":5,"increment":1},"questions":[{"text":"When does a do-while loop check its condition?","options":["Before running the code inside the loop","After running the code inside the loop","Only before the program starts"],"correct":1,"explanation":"The condition is checked after the loop body runs. (Điều kiện được kiểm tra sau khi thân vòng lặp chạy)."},{"text":"What happens if the condition is false at the first check?","options":["The loop stops after running its body once.","The loop body never runs.","The compiler repeats the loop forever."],"correct":0,"explanation":"The body runs before the first condition check, so it has already run once. (Thân vòng lặp chạy trước lần kiểm tra điều kiện đầu tiên, nên nó đã chạy một lần)."},{"text":"What must come after while (condition) in a do-while loop in C?","options":["A comma (,)","A colon (:)","A semicolon (;)"],"correct":2,"explanation":"The C syntax ends with while (condition);, including a semicolon. (Cú pháp trong C kết thúc bằng while (condition);, có dấu chấm phẩy)."}]};
 const DAY5={"day":5,"level":"A2","topic":"How a Do-While Loop Works","question":"How does a do-while loop work?","questionVi":"Vòng lặp do-while hoạt động như thế nào?","passage":"A do-while loop runs the code first and checks the condition after that. It always runs at least once. For example, a program asks the user to enter a positive number. If the number is zero or negative, it asks again. When the user enters a positive number, the loop stops.","translation":"Vòng lặp do-while chạy khối lệnh trước rồi kiểm tra điều kiện. Thân vòng lặp luôn chạy ít nhất một lần. Ví dụ, chương trình yêu cầu người dùng nhập một số dương. Nếu nhập số 0 hoặc số âm, chương trình yêu cầu nhập lại. Khi người dùng nhập số dương, vòng lặp kết thúc.","code":"#include <stdio.h>\n\nint main(void) {\n    int n;\n\n    do {\n        printf(\"Nhap so duong: \");\n        scanf(\"%d\", &n);\n    } while (n <= 0);\n\n    printf(\"So hop le: %d\\n\", n);\n    return 0;\n}","codeNote":"Ví dụ này giả sử người dùng nhập số nguyên.","sim":{"enabled":true,"type":"do-while","mode":"positive-input","varName":"n"},"questions":[{"type":"true-false","text":"A do-while loop always runs at least once.","textVi":"Thân vòng lặp do-while luôn chạy ít nhất một lần.","options":["True — Đúng","False — Sai"],"correct":0,"explanation":"True. The code runs before the first condition check. (Đúng. Khối lệnh chạy trước lần kiểm tra điều kiện đầu tiên)."},{"type":"fill-blank","text":"The loop checks the condition ______ running the code.","textVi":"Vòng lặp kiểm tra điều kiện ______ khi chạy khối lệnh.","options":["before (trước)","after (sau)"],"correct":1,"explanation":"After. A do-while loop runs the code first, then checks the condition. (Sau. Vòng lặp chạy khối lệnh trước, rồi kiểm tra điều kiện)."},{"type":"short-answer","text":"You enter −2, then 0, then 5. How many times does the program ask for a number?","textVi":"Bạn nhập lần lượt −2, 0, 5. Chương trình yêu cầu nhập bao nhiêu lần?","answer":"3","inputMode":"numeric","explanation":"3 times. It asks again after −2 and 0, then stops after 5. (3 lần. Chương trình yêu cầu nhập lại sau −2 và 0, rồi dừng sau khi nhập 5)."}]};
-const KEY='vc-english-ai-lessons-v1', $=id=>document.getElementById(id);let lessons={3:DAY3,4:DAY4,5:DAY5},current=3,results=null,speech=null,timer=null,sim=null;const clone=x=>JSON.parse(JSON.stringify(x));
+const DAY6={"day":6,"kind":"picture-description","level":"B2","topic":"Everyday Communication","question":"What does this picture suggest about everyday communication?","questionVi":"Bức ảnh này gợi ra điều gì về giao tiếp hằng ngày?","passage":"Three people are having a relaxed conversation in a bright café. The man on the left appears to be explaining something, using hand gestures to express his ideas, while the others listen attentively. Their eye contact and relaxed expressions suggest that they feel comfortable with one another. Although the topic is unclear, the scene illustrates how everyday conversations can strengthen relationships and create a sense of connection.","translation":"Ba người đang trò chuyện thoải mái trong một quán cà phê sáng sủa. Người đàn ông bên trái có vẻ đang giải thích điều gì đó và dùng cử chỉ tay để diễn đạt ý tưởng, trong khi hai người còn lại chăm chú lắng nghe. Ánh mắt và nét mặt thư thái cho thấy họ cảm thấy thoải mái khi ở bên nhau. Dù không rõ chủ đề trò chuyện, khung cảnh này minh họa cách những cuộc trò chuyện hằng ngày có thể củng cố các mối quan hệ và tạo cảm giác gắn kết.","code":"","sim":{"enabled":false},"image":{"src":"assets/day-6-daily-communication.png","alt":"Ba người ngồi quanh bàn trong quán cà phê. Người bên trái nói và dùng cử chỉ tay, hai người còn lại nhìn và lắng nghe. Trên bàn có ba chiếc cốc và một cuốn sổ.","caption":"Ảnh minh họa tạo bằng AI · Trò chuyện tại quán cà phê.","width":1536,"height":1024},"questions":[{"type":"multiple-choice","text":"According to the paragraph, what suggests that the people feel comfortable with one another?","textVi":"Theo đoạn văn, điều gì cho thấy mọi người cảm thấy thoải mái khi ở bên nhau?","options":["The cups and notebook on the table.","Their eye contact and relaxed expressions.","The brightness of the café."],"correct":1,"explanation":"Their eye contact and relaxed expressions suggest that they feel comfortable. (Ánh mắt và nét mặt thư thái cho thấy họ cảm thấy thoải mái)."},{"type":"fill-blank","text":"According to the paragraph, the others listen ______ while the man is speaking.","textVi":"Theo đoạn văn, những người còn lại lắng nghe ______ khi người đàn ông đang nói.","options":["carelessly","attentively","impatiently"],"correct":1,"explanation":"Attentively means with careful attention. (Attentively nghĩa là một cách chăm chú)."},{"type":"short-answer","text":"Which word in the paragraph means “make stronger”?","textVi":"Từ nào trong đoạn văn có nghĩa là “làm cho bền chặt hoặc mạnh hơn”?","answer":"strengthen","inputMode":"text","explanation":"Strengthen means make stronger. “Strengthen relationships” means make relationships stronger. (Strengthen relationships nghĩa là củng cố các mối quan hệ).","aliases":["strengthen."]}]};
+const KEY='vc-english-ai-lessons-v1', $=id=>document.getElementById(id);let lessons={3:DAY3,4:DAY4,5:DAY5,6:DAY6},current=3,results=null,speech=null,timer=null,sim=null;const clone=x=>JSON.parse(JSON.stringify(x));
 function notice(message,isError=false){const el=$('notices');el.textContent=message;el.className='rounded-xl p-3 text-sm '+(isError?'bg-rose-50 border border-rose-200 text-rose-700':'bg-blue-50 border border-blue-200 text-blue-700');}
+function validLessonImage(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+    && typeof value.src === 'string' && value.src.length <= 240
+    && /^assets\/[A-Za-z0-9][A-Za-z0-9_-]*\.(?:png|jpg|jpeg|webp|avif)$/.test(value.src)
+    && typeof value.alt === 'string' && value.alt.trim().length > 0 && value.alt.length <= 1000
+    && typeof value.caption === 'string' && value.caption.trim().length > 0 && value.caption.length <= 2000
+    && Number.isSafeInteger(value.width) && value.width > 0
+    && Number.isSafeInteger(value.height) && value.height > 0;
+}
+
+function renderLessonImage(value) {
+  const figure = $('lesson-picture'), frame = $('lesson-image-frame');
+  const error = $('lesson-image-error'), caption = $('lesson-image-caption');
+  const previous = $('lesson-image');
+  if (previous) {
+    previous.onload = null;
+    previous.onerror = null;
+    previous.removeAttribute('src');
+  }
+  // A fresh element prevents an old request's events from affecting a new lesson.
+  const image = document.createElement('img');
+  image.id = 'lesson-image';
+  image.className = 'block w-full h-auto';
+  image.alt = '';
+  image.decoding = 'async';
+  frame.replaceChildren(image);
+  figure.classList.add('hidden');
+  error.classList.add('hidden');
+  error.textContent = '';
+  caption.textContent = '';
+  if (!validLessonImage(value)) return;
+  image.alt = value.alt;
+  image.width = value.width;
+  image.height = value.height;
+  caption.textContent = value.caption;
+  figure.classList.remove('hidden');
+  image.onload = () => {
+    if ($('lesson-image') !== image) return;
+    image.classList.remove('hidden');
+    error.classList.add('hidden');
+    error.textContent = '';
+  };
+  image.onerror = () => {
+    if ($('lesson-image') !== image) return;
+    image.classList.add('hidden');
+    error.textContent = 'Không tải được ảnh minh họa. Bạn vẫn có thể đọc đoạn mô tả và làm bài tập bên dưới.';
+    error.classList.remove('hidden');
+  };
+  image.src = value.src;
+}
+
 function validLesson(x) {
   return x && Number.isSafeInteger(x.day) && x.day >= 1 && x.day <= 9999
-    && ['topic','question','questionVi','passage','translation','code'].every(k => typeof x[k] === 'string' && x[k].trim() && x[k].length <= 20000)
+    && ['topic','question','questionVi','passage','translation'].every(k => typeof x[k] === 'string' && x[k].trim() && x[k].length <= 20000)
+    && (x.kind === undefined || x.kind === 'picture-description')
+    && (x.image === undefined ? x.kind !== 'picture-description' : validLessonImage(x.image))
+    && typeof x.code === 'string' && x.code.length <= 20000
+    && (x.code.trim().length > 0 || x.kind === 'picture-description')
     && (x.level === undefined || (typeof x.level === 'string' && x.level.trim() && x.level.length <= 30))
     && (x.codeNote === undefined || (typeof x.codeNote === 'string' && x.codeNote.length <= 1000))
     && Array.isArray(x.questions) && x.questions.length >= 1 && x.questions.length <= 100 && x.questions.every(validQuestion)
@@ -123,13 +184,16 @@ function refreshDays(){const s=$('day-select');s.replaceChildren();for(const day
 function render() {
   stopVoice(); stopAuto(); results = null;
   const l = lessons[current];
+  renderLessonImage(l.image);
+  $('code-section').classList.toggle('hidden', !l.code.trim());
   const inputMode = l.sim.enabled && l.sim.mode === 'positive-input';
   $('simulation-section').classList.toggle('hidden', !l.sim.enabled || inputMode);
   $('input-sim-section').classList.toggle('hidden', !inputMode);
   $('lesson-level').textContent = l.level || 'A2–B1';
+  $('lesson-category').textContent = l.kind === 'picture-description' ? 'Giao tiếp hằng ngày' : 'Embedded & Computer Engineering';
   refreshDays();
   document.title = 'Day ' + current + ' – ' + l.topic + ' | VC English AI';
-  $('reading-title').textContent = 'Day ' + current + ' · Reading – ' + l.topic + ' (' + l.passage.trim().split(/\s+/).length + ' từ)';
+  $('reading-title').textContent = 'Day ' + current + ' · ' + (l.kind === 'picture-description' ? 'Picture Description' : 'Reading') + ' – ' + l.topic + ' (' + l.passage.trim().split(/\s+/).length + ' từ)';
   $('lead-en').textContent = l.question;
   $('lead-vi').textContent = 'Dịch: ' + l.questionVi;
   $('passage').textContent = l.passage;
@@ -669,5 +733,6 @@ $('question-editor').replaceChildren();addQuestion();addQuestion();addQuestion()
 </script>
 </body>
 </html>
+
 
 

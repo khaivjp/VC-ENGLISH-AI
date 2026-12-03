@@ -227,8 +227,9 @@ function render() {
   $('code-view').textContent = l.code;
   $('example-note').textContent = l.codeNote || '';
   $('example-note').classList.toggle('hidden', !l.codeNote);
-  $('example-result').classList.toggle('hidden', !l.sim.enabled);
+  $('example-result').classList.toggle('hidden', !l.sim.enabled && !functionMode);
   if (inputMode) $('example-output').textContent = 'Nhập −2, 0, 5 → So hop le: 5';
+  else if (functionMode) $('example-output').textContent = 'Result: 7';
   else if (l.sim.enabled) $('example-output').textContent = Array.from({ length: iterationCount(l.sim) }, (_, i) => l.sim.start + i * l.sim.increment).join(' ') || '(không in giá trị nào)';
   $('copy-code').textContent = 'Sao chép';
   $('quiz-count').textContent = 'Reading Comprehension – ' + l.questions.length + ' Questions';
@@ -486,9 +487,10 @@ function iterationCount(cfg) {
 function validSimulation(cfg) {
   if (!cfg || typeof cfg !== 'object' || typeof cfg.enabled !== 'boolean') return false;
   if (cfg.type !== undefined && !['for', 'while', 'do-while'].includes(cfg.type)) return false;
-  if (cfg.mode !== undefined && cfg.mode !== 'positive-input') return false;
+  if (cfg.mode !== undefined && !['positive-input', 'function-call'].includes(cfg.mode)) return false;
+  if (cfg.mode === 'function-call') return cfg.enabled === false;
+  if (cfg.mode === 'positive-input' && cfg.enabled) return cfg.type === 'do-while' && cfg.varName === 'n';
   if (!cfg.enabled) return true;
-  if (cfg.mode === 'positive-input') return cfg.type === 'do-while' && cfg.varName === 'n';
   if (typeof cfg.varName !== 'string' || !/^[a-zA-Z_][a-zA-Z0-9_]{0,30}$/.test(cfg.varName)) return false;
   if (![cfg.start, cfg.end, cfg.increment].every(Number.isSafeInteger) || cfg.increment <= 0 || cfg.increment > 10000) return false;
   const count = iterationCount(cfg);
